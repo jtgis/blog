@@ -1,140 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - jtgis</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Admin – jtgis</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1><a href="index.html" style="color: #333; text-decoration: none;">jtgis</a></h1>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="admin.html">Admin</a>
-            </nav>
-        </header>
-        
-        <main class="posts-section">
-            <h2>Blog Admin</h2>
-            
-            <div class="post">
-                <h3>Blog Statistics</h3>
-                <div id="blog-stats">
-                    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-                        <tr>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;"><strong>Total Posts:</strong></td>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;" id="total-posts">Loading...</td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;"><strong>Total Tags:</strong></td>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;" id="total-tags">Loading...</td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;"><strong>Longest Post:</strong></td>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;" id="longest-post">Loading...</td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 8px 0; vertical-align: top;"><strong>All Tags:</strong></td>
-                            <td style="padding: 8px 0;" id="all-tags">Loading...</td>
-                        </tr>
-                    </table>
-                </div>
-                <h4>All Posts:</h4>
-                <div id="current-posts">
-                    Loading current posts...
-                </div>
-                <div class="post">
-                <h3>Create New Post</h3>
-                <p>
-                    <a href="https://github.com/jtgis/blog/new/main/posts" 
-                       target="_blank" 
-                       class="content-link" 
-                       style="background: #333; color: white; padding: 10px 20px; text-decoration: none; border-radius: 3px; display: inline-block; margin: 10px 0;">
-                        Create New Post on GitHub
-                    </a>
-                </p>
-                
-                <h4>Post Template:</h4>
-                <div id="template-container" style="position: relative;">
-                    <pre id="post-template" class="content-code-block" style="cursor: pointer; user-select: all;" onclick="copyTemplate()">---
-title: "Your Post Title Here"
-date: "2025-09-20"
-tags: ["category1", "category2"]
-image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d"
-embed: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-embedType: "youtube"
+  <main>
+    <h1><a href="index.html">jtgis</a></h1>
+    <p class="lede">Writing and checking posts.</p>
+    <p class="nav"><a href="index.html">Posts</a> · <a href="about.html">About</a> · <a href="admin.html" aria-current="page">Admin</a></p>
+
+    <h2>New post</h2>
+    <p class="about">Add a Markdown file to <code>posts/</code> on GitHub. It shows up here within ten minutes of being committed (visitors' browsers keep the list of posts for that long).</p>
+    <p>
+      <a class="button" href="https://github.com/jtgis/blog/new/main/posts" target="_blank" rel="noopener">New post on GitHub</a>
+      <button class="button secondary" id="copy" type="button">Copy template</button>
+    </p>
+<pre id="template"><code>---
+title: "Post title"
+date: "YYYY-MM-DD"
+tags: ["gis", "tutorial"]
+image: "https://raw.githubusercontent.com/jtgis/blog/main/posts/picture.png"
+# or, in place of image, a video or podcast:
+# embed: "https://www.youtube.com/watch?v=VIDEO_ID"
+# draft: true   (hides the post until removed)
 ---
 
-# Your Main Heading
+The first paragraph becomes the summary on the home page.
 
-Write your post content here using **Markdown**!
+## A section heading
 
-You can use:
-- **Bold text**
-- *Italic text* 
-- [Links](https://example.com)
-- `inline code`
-- Images: ![Alt text](https://example.com/image.jpg)
+Text with **bold**, *italic*, `code` and [links](https://example.com).
 
-## Video Embeds
+- Lists
+- and numbered lists
 
-For YouTube videos, use:
-```
-embed: "https://www.youtube.com/watch?v=VIDEO_ID"
-embedType: "youtube"
-```
+![Alt text](https://example.com/image.jpg)
+</code></pre>
 
-For Vimeo videos, use:
-```
-embed: "https://vimeo.com/VIDEO_ID"
-embedType: "vimeo"
-```
+    <h2>Statistics</h2>
+    <table class="stats">
+      <tr><td>Posts</td><td id="total-posts">…</td></tr>
+      <tr><td>Tags</td><td id="total-tags">…</td></tr>
+      <tr><td>Longest post</td><td id="longest-post">…</td></tr>
+      <tr><td>All tags</td><td id="all-tags" class="links">…</td></tr>
+    </table>
 
-For Spotify content, use:
-```
-embed: "https://open.spotify.com/episode/EPISODE_ID"
-embedType: "spotify"
-```
+    <h2>All posts</h2>
+    <ul class="entries" id="current-posts"><li class="status">Loading…</li></ul>
 
-## Code Blocks
+    <footer><a href="https://github.com/jtgis/blog">Source</a></footer>
+  </main>
 
-```javascript
-// Code blocks work too
-function hello() {
-    console.log("Hello world!");
-}
-```
-
-## Lists and More
-
-1. Numbered lists
-2. Work great too
-
-- Bullet points
-- Are also supported
-</pre>
-                    <div id="copy-feedback" style="position: absolute; top: 10px; right: 10px; background: #333; color: white; padding: 5px 10px; border-radius: 3px; display: none;">
-                        Copied!
-                    </div>
-                </div>
-                
-                
-                
-                
-                
-            </div>
-            </div>
-            
-            
-            
-            
-        </main>
-    </div>
-    
-    <script src="posts-loader.js"></script>
-    <script src="admin.js"></script>
+  <script src="vendor/marked.min.js"></script>
+  <script src="blog.js"></script>
+  <script src="admin.js"></script>
 </body>
 </html>

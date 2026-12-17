@@ -1,49 +1,35 @@
 <!DOCTYPE html>
+<!--
+  blog.jtgis.ca — posts are the Markdown files in posts/. See README.md.
+-->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>jtgis blog</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>jtgis</title>
+  <meta name="description" content="Jarrett Totton's blog: GIS, maps, talks and side projects." />
+  <link rel="canonical" href="https://blog.jtgis.ca/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>jtgis</h1>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="admin.html">Admin</a>
-            </nav>
-        </header>
-        
-        <div class="main-content">
-            <main class="posts-section">
-                <div id="posts-container">
-                    <!-- Posts will be loaded here -->
-                </div>
-                <div class="pagination">
-                    <button id="prev-btn" onclick="loadPosts(currentPage - 1)" disabled>Previous</button>
-                    <span id="page-info">Page 1</span>
-                    <button id="next-btn" onclick="loadPosts(currentPage + 1)">Next</button>
-                </div>
-            </main>
-            
-            <aside class="sidebar">
-                <div class="widget">
-                    <h3>Tags</h3>
-                    <div id="tags-container"></div>
-                </div>
-                <div class="widget">
-                    <h3>Archives</h3>
-                    <div id="archives-container"></div>
-                </div>
-            </aside>
-        </div>
-    </div>
-    
-    <script src="posts-loader.js"></script>
-    <script src="app.js"></script>
-</body>
+  <main>
+    <h1><a href="index.html">jtgis</a></h1>
+    <p class="lede">Notes on GIS, maps, talks and side projects. Some of it farther afield.</p>
+    <p class="nav"><a href="index.html" aria-current="page">Posts</a> · <a href="about.html">About</a> · <a href="https://nbapps.ca">nbapps</a> · <a href="https://github.com/jtgis">GitHub</a></p>
 
+    <div class="tools">
+      <input id="search" class="search" type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off" />
+    </div>
+    <p id="filter" class="filter" hidden></p>
+
+    <div id="posts"><p class="status">Loading posts…</p></div>
+
+    <footer><a href="https://www.linkedin.com/in/jarretttotton/">LinkedIn</a> · <a href="https://github.com/jtgis/blog">Source</a> · <a href="admin.html">Admin</a></footer>
+  </main>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="blog.js"></script>
+  <script src="home.js"></script>
+</body>
 </html>
