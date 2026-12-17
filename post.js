@@ -44,6 +44,7 @@
     }
   }
 
+  Blog.renderTags();
   if (!slug) { notFound('No post was named in the link.'); return; }
 
   // Drafts open from a direct link (for previewing) but are left out of the older/newer links.

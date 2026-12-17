@@ -9,10 +9,10 @@ A clean, minimal blog built with pure HTML, CSS, and JavaScript. No frameworks, 
 - Markdown support - Write posts in Markdown (rendered with [marked](https://marked.js.org), bundled in `vendor/`)
 - Video embeds - YouTube, Vimeo support
 - Audio embeds - Spotify podcasts and music
-- Image headers - Post images, shown as thumbnails on the home page
-- One narrow column in the same style as [nbapps.ca](https://nbapps.ca), works on any screen
+- Image headers - Post images, shown full width on the home page; videos and podcasts play right from the home page
+- Clean single reading column with a tag sidebar, works on any screen
 - GitHub Pages ready - No build process needed
-- Search, tag filtering, posts grouped by year, older/newer links on each post
+- Search, tag sidebar with post counts, 10 posts per page, older/newer links on each post
 - Drafts - `draft: true` hides a post from the list
 - Admin page - Statistics, every post with an edit link, and a post template
 

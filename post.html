@@ -4,19 +4,31 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>jtgis</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main>
-    <p class="nav"><a href="index.html">← jtgis</a></p>
+  <div class="page">
+    <header class="site">
+      <h1><a href="index.html">jtgis</a></h1>
+      <p class="lede">Notes on GIS, maps, talks and side projects. Some of it farther afield.</p>
+      <p class="nav"><a href="index.html">Posts</a> · <a href="about.html">About</a> · <a href="https://github.com/jtgis">GitHub</a></p>
+    </header>
 
-    <article id="post"><p class="status">Loading…</p></article>
+    <div class="layout">
+      <main>
+        <article id="post"><p class="status">Loading…</p></article>
+        <nav id="pager" class="pager" hidden></nav>
+      </main>
 
-    <nav id="pager" class="pager" hidden></nav>
+      <aside class="sidebar">
+        <h2>Tags</h2>
+        <div id="tags" class="tags"></div>
+      </aside>
+    </div>
 
-    <footer><a href="index.html">All posts</a> · <a href="about.html">About</a> · <a href="https://github.com/jtgis">GitHub</a></footer>
-  </main>
+    <footer><a href="https://www.linkedin.com/in/jarretttotton/">LinkedIn</a> · <a href="https://github.com/jtgis/blog">Source</a> · <a href="admin.html">Admin</a></footer>
+  </div>
 
   <script src="vendor/marked.min.js"></script>
   <script src="blog.js"></script>
