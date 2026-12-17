@@ -6,14 +6,15 @@ A clean, minimal blog built with pure HTML, CSS, and JavaScript. No frameworks, 
 
 ## Features
 
-- Markdown support - Write posts in Markdown
+- Markdown support - Write posts in Markdown (rendered with [marked](https://marked.js.org), bundled in `vendor/`)
 - Video embeds - YouTube, Vimeo support
 - Audio embeds - Spotify podcasts and music
-- Image headers - Beautiful post images
-- Responsive design - Works on all devices
+- Image headers - Post images, shown as thumbnails on the home page
+- One narrow column in the same style as [nbapps.ca](https://nbapps.ca), works on any screen
 - GitHub Pages ready - No build process needed
-- Search & filtering - By tags and date archives
-- Admin dashboard - Statistics and post management
+- Search, tag filtering, posts grouped by year, older/newer links on each post
+- Drafts - `draft: true` hides a post from the list
+- Admin page - Statistics, every post with an edit link, and a post template
 
 ## Quick Start
 
@@ -148,6 +149,9 @@ embed: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 | `image` | No | Header image URL | `"https://example.com/image.jpg"` |
 | `embed` | No | Video/audio embed URL | `"https://youtube.com/watch?v=..."` |
 | `embedType` | No | Force embed type | `"youtube"`, `"vimeo"`, `"spotify"` |
+| `draft` | No | Hide the post from the list (its link still works, for previewing) | `true` |
+
+If the first line of a post is a `# Heading` that repeats the title, it is left out, since the page already shows the title. The first paragraph becomes the summary on the home page.
 
 ## Complete Example
 
@@ -222,10 +226,21 @@ No build process, no manifest to update, no complex configuration. Just write an
 Edit `styles.css` to customize colors, fonts, and layout.
 
 ### Repository Settings
-Update the GitHub API URL in `posts-loader.js` to point to your repository:
+Set `REPO` at the top of `blog.js` to your repository:
 ```javascript
-const apiUrl = 'https://api.github.com/repos/YOUR_USERNAME/YOUR_REPO/contents/posts';
+const REPO = 'YOUR_USERNAME/YOUR_REPO';
 ```
+
+### How posts are loaded
+The list of files in `posts/` comes from the GitHub API, so there is no manifest to update. Browsers keep that list for 10 minutes (and keep using the last list if GitHub can't be reached), so a new post can take up to 10 minutes to show for someone who already had the site open. The post files themselves are read from the site.
+
+| File | What it does |
+|------|--------------|
+| `blog.js` | Loading, caching and parsing posts; shared by every page |
+| `home.js` | Home page: list, search, tag filter |
+| `post.js` | A single post |
+| `admin.js` | Admin page |
+| `styles.css` | All styling |
 
 ## License
 
