@@ -2,6 +2,7 @@
 
 (() => {
   const { esc } = Blog;
+  Blog.renderTags();
 
   document.getElementById('copy').addEventListener('click', async (e) => {
     const text = document.getElementById('template').textContent;

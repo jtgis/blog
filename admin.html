@@ -5,14 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
   <title>Admin – jtgis</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="page">
+    <header class="site">
+      <h1><a href="index.html">jtgis</a></h1>
+      <p class="lede">Writing and checking posts.</p>
+      <p class="nav"><a href="index.html">Posts</a> · <a href="about.html">About</a> · <a href="admin.html" aria-current="page">Admin</a></p>
+    </header>
+
+    <div class="layout">
   <main>
-    <h1><a href="index.html">jtgis</a></h1>
-    <p class="lede">Writing and checking posts.</p>
-    <p class="nav"><a href="index.html">Posts</a> · <a href="about.html">About</a> · <a href="admin.html" aria-current="page">Admin</a></p>
 
     <h2>New post</h2>
     <p class="about">Add a Markdown file to <code>posts/</code> on GitHub. It shows up here within ten minutes of being committed (visitors' browsers keep the list of posts for that long).</p>
@@ -53,8 +58,16 @@ Text with **bold**, *italic*, `code` and [links](https://example.com).
     <h2>All posts</h2>
     <ul class="entries" id="current-posts"><li class="status">Loading…</li></ul>
 
-    <footer><a href="https://github.com/jtgis/blog">Source</a></footer>
   </main>
+
+      <aside class="sidebar">
+        <h2>Tags</h2>
+        <div id="tags" class="tags"></div>
+      </aside>
+    </div>
+
+    <footer><a href="https://github.com/jtgis/blog">Source</a></footer>
+  </div>
 
   <script src="vendor/marked.min.js"></script>
   <script src="blog.js"></script>

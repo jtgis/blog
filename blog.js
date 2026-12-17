@@ -186,21 +186,50 @@ const Blog = (() => {
     return `<div class="embed${m.spotify ? ' spotify' : ''}"><iframe src="${esc(m.src)}" title="${esc(post.title)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
   }
 
-  const ICONS = {
-    video: '<path d="M5 4.5v15l14-7.5z"/>',
-    audio: '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/>',
-    text: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
-  };
-
-  /** The small square shown beside a post in lists: its image, a video still, or an icon. */
-  function thumbHtml(post) {
+  /**
+   * The picture or player shown with a post. On lists (preview: true) a YouTube video
+   * starts as its still with a play button and only loads the player when clicked,
+   * so a page of posts stays quick; images link to the post.
+   */
+  function mediaHtml(post, { preview = false } = {}) {
     const m = mediaInfo(post.embed, post.embedType);
-    const src = post.image || (m && m.thumb);
-    const kind = m ? m.kind : 'text';
-    const inner = src
-      ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`
-      : '';
-    return `<a class="thumb ${kind}" href="${postUrl(post)}" aria-hidden="true" tabindex="-1">${inner}<svg viewBox="0 0 24 24">${ICONS[kind]}</svg></a>`;
+    if (m && preview && m.thumb) {
+      return `<button type="button" class="embed facade" data-src="${esc(m.src)}?autoplay=1" data-title="${esc(post.title)}" aria-label="Play video: ${esc(post.title)}">
+        <img src="${esc(m.thumb.replace('mqdefault', 'hqdefault'))}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button>`;
+    }
+    if (m) return embedHtml(post);
+    if (!post.image) return '';
+    const img = `<img src="${esc(post.image)}" alt="" loading="lazy">`;
+    return preview ? `<a href="${postUrl(post)}" tabindex="-1" aria-hidden="true">${img}</a>` : img;
+  }
+
+  // Clicking a video still swaps in the real player.
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.facade');
+    if (!btn) return;
+    const box = document.createElement('div');
+    box.className = 'embed';
+    box.innerHTML = `<iframe src="${esc(btn.dataset.src)}" title="${esc(btn.dataset.title)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    btn.replaceWith(box);
+  });
+
+  // ---------- Tag sidebar ----------
+
+  /** Fill #tags with every tag and its post count. Pass the tag being shown to highlight it. */
+  async function renderTags(active = '') {
+    const box = document.getElementById('tags');
+    if (!box) return;
+    try {
+      const posts = await loadPosts();
+      const counts = new Map();
+      for (const t of posts.flatMap((p) => p.tags)) counts.set(t, (counts.get(t) || 0) + 1);
+      box.innerHTML = [...counts]
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([t, n]) => `<a href="${tagUrl(t)}"${t.toLowerCase() === active.toLowerCase() ? ' class="active" aria-current="true"' : ''}>${esc(t)}<span class="n">${n}</span></a>`)
+        .join('');
+    } catch {
+      box.textContent = '';
+    }
   }
 
   // ---------- Links ----------
@@ -213,5 +242,5 @@ const Blog = (() => {
     return [formatDate(post.date, dateStyle), tagLinks(post.tags)].filter(Boolean).join(' · ');
   }
 
-  return { loadPosts, parseDate, formatDate, esc, render, embedHtml, thumbHtml, postUrl, tagUrl, tagLinks, metaLine };
+  return { loadPosts, parseDate, formatDate, esc, render, embedHtml, mediaHtml, renderTags, postUrl, tagUrl, tagLinks, metaLine };
 })();

@@ -4,22 +4,37 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About – jtgis</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main>
-    <h1><a href="index.html">jtgis</a></h1>
-    <p class="lede">Notes on GIS, maps, talks and side projects. Some of it farther afield.</p>
-    <p class="nav"><a href="index.html">Posts</a> · <a href="about.html" aria-current="page">About</a> · <a href="https://nbapps.ca">nbapps</a> · <a href="https://github.com/jtgis">GitHub</a></p>
+  <div class="page">
+    <header class="site">
+      <h1><a href="index.html">jtgis</a></h1>
+      <p class="lede">Notes on GIS, maps, talks and side projects. Some of it farther afield.</p>
+      <p class="nav"><a href="index.html">Posts</a> · <a href="about.html" aria-current="page">About</a> · <a href="https://github.com/jtgis">GitHub</a></p>
+    </header>
 
-    <h2>About</h2>
-    <p class="about">A blog for my thoughts and projects, GIS related and farther afield. All thoughts and opinions are my own.</p>
+    <div class="layout">
+      <main>
+        <h2>About</h2>
+        <p class="about">A blog for my thoughts and projects, GIS related and farther afield. All thoughts and opinions are my own.</p>
 
-    <h2>Elsewhere</h2>
-    <p class="about"><a href="https://www.linkedin.com/in/jarretttotton/">LinkedIn</a> · <a href="https://github.com/jtgis">GitHub</a> · <a href="https://nbapps.ca">nbapps</a>: free maps for New Brunswick</p>
+        <h2>Contact</h2>
+        <p class="about"><a href="https://www.linkedin.com/in/jarretttotton/">LinkedIn</a> · <a href="https://github.com/jtgis">GitHub</a></p>
+      </main>
 
-    <footer><a href="https://github.com/jtgis/blog">Source</a></footer>
-  </main>
+      <aside class="sidebar">
+        <h2>Tags</h2>
+        <div id="tags" class="tags"></div>
+      </aside>
+    </div>
+
+    <footer><a href="https://github.com/jtgis/blog">Source</a> · <a href="admin.html">Admin</a></footer>
+  </div>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="blog.js"></script>
+  <script>Blog.renderTags();</script>
 </body>
 </html>
